@@ -1,0 +1,82 @@
+!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle Financeiro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="nota">
+    <h3>CONTROLE FINANCEIRO</h3>
+
+    <input type="text" id="nome" placeholder="Nome do usuário">
+
+    <select id="tipo">
+        <option value="gasto">Gasto</option>
+        <option value="ganho">Ganho</option>
+    </select>
+
+    <input type="text" id="item" placeholder="Item">
+    <input type="text" id="descricao" placeholder="Descrição">
+    <input type="number" id="valor" placeholder="Valor R$">
+
+    <button onclick="adicionar()">Adicionar</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Descrição</th>
+                <th>Valor</th>
+            </tr>
+        </thead>
+        <tbody id="tabela"></tbody>
+    </table>
+
+    <p>Ganhos: <span id="ganhos">R$ 0,00</span></p>
+    <p>Gastos: <span id="gastos">R$ 0,00</span></p>
+    <h3>Saldo: <span id="saldo">R$ 0,00</span></h3>
+</div>
+
+<script>
+let ganhos = 0;
+let gastos = 0;
+
+function adicionar() {
+    let tipo = document.getElementById("tipo").value;
+    let item = document.getElementById("item").value;
+    let descricao = document.getElementById("descricao").value;
+    let valor = Number(document.getElementById("valor").value);
+
+    if (!item || valor <= 0) {
+        alert("Preencha os campos!");
+        return;
+    }
+
+    let linha = document.getElementById("tabela").insertRow();
+
+    linha.insertCell(0).textContent = item;
+    linha.insertCell(1).textContent = descricao || "-";
+
+    if (tipo == "ganho") {
+        ganhos += valor;
+    } else {
+        gastos += valor;
+    }
+
+    linha.insertCell(2).textContent =
+        (tipo == "ganho" ? "+ " : "- ") + valor.toFixed(2);
+
+    document.getElementById("ganhos").textContent = "R$ " + ganhos.toFixed(2);
+    document.getElementById("gastos").textContent = "R$ " + gastos.toFixed(2);
+    document.getElementById("saldo").textContent = "R$ " + (ganhos - gastos).toFixed(2);
+
+    document.getElementById("item").value = "";
+    document.getElementById("descricao").value = "";
+    document.getElementById("valor").value = "";
+}
+</script>
+
+</body>
+</html>
